@@ -13,7 +13,7 @@ Pico is an offline-first AI assistant for Android. It runs local GGUF language m
 - **[Download Pico-v1.0.apk](https://drive.google.com/file/d/1WO-xyibBDmYUoPPZOu4jOmnYqDXwSXYp/view?usp=drivesdk)** — version 1.0 (versionCode 1)
 - Package: `com.aistudio.picoai.mnbvxz`
 - Size: 69,234,917 bytes (~66 MB)
-- SHA-256: `d4426a5429b04f21be8e15a625e0f027a542201971810a35580aa693307b28eb`
+- SHA-256: `331a7d97357ab8c4f34255d720de5c294bfdb8e435709448694cd439699f2183`
 - Minimum Android: API 24 (Android 7.0) · Target API 37
 - Native code: arm64-v8a (main), armeabi-v7a, x86, x86_64
 
