@@ -73,3 +73,14 @@ Install it only if you are comfortable sideloading test builds.
 
 All rights reserved. The bundled model presets are third-party models with
 their own licenses — check each model's license before commercial use.
+
+
+## Download Pico v1.0
+
+Download all 4 parts from this repository (Pico-v1.0.apk.part00 to part03), then join them into one file:
+
+Windows: copy /b Pico-v1.0.apk.part00+Pico-v1.0.apk.part01+Pico-v1.0.apk.part02+Pico-v1.0.apk.part03 Pico-v1.0.apk
+
+Mac/Linux: cat Pico-v1.0.apk.part00 Pico-v1.0.apk.part01 Pico-v1.0.apk.part02 Pico-v1.0.apk.part03 > Pico-v1.0.apk
+
+SHA-256 of joined Pico-v1.0.apk: d4426a5429b04f21be8e15a625e0f027a542201971810a35580aa693307b28eb
