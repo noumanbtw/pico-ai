@@ -2,6 +2,8 @@
 
 Pico is an offline-first AI assistant for Android. It runs local GGUF language models on-device, with voice, memory, optional web research, and offline image generation support.
 
+> **Beta:** Pico v1.0 is a beta build for testers. Bugs and crashes are possible — please report issues with your phone model and Android version.
+
 ![Pico hero](images/hero.jpg)
 
 | Icon | Emblem |
