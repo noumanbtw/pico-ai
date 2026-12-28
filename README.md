@@ -1,12 +1,10 @@
 # Pico
 
-Pico is an offline-first AI assistant for Android. It runs local GGUF language
-models on-device, with voice, memory, optional web research, and offline image
-generation support.
+Pico is an offline-first AI assistant for Android. It runs local GGUF language models on-device, with voice, memory, optional web research, and offline image generation support.
 
 ## Download
 
-- **Pico-v1.0.apk** — version 1.0 (versionCode 1)
+- **[Download Pico-v1.0.apk](https://drive.google.com/file/d/1WO-xyibBDmYUoPPZOu4jOmnYqDXwSXYp/view?usp=drivesdk)** — version 1.0 (versionCode 1)
 - Package: `com.aistudio.picoai.mnbvxz`
 - Size: 69,234,917 bytes (~66 MB)
 - SHA-256: `d4426a5429b04f21be8e15a625e0f027a542201971810a35580aa693307b28eb`
@@ -15,72 +13,30 @@ generation support.
 
 ## Features
 
-- **Offline chat with local GGUF models** — built-in model picker with presets
-  across the Llama 3.2, Qwen 2.5 / Qwen3, Gemma-3, Dolphin 3.0, Hermes 3 and
-  Josiefied families, in sizes from ~0.5B to 3B parameters, including
-  abliterated/uncensored variants. Pick a model that fits your phone's RAM.
-- **Voice** — microphone input and text-to-speech replies, with voice and
-  language settings.
-- **Memory** — automatic memory extraction and editable stored memories, with
-  chat/memory export.
-- **Web research (optional)** — when enabled, Pico can fetch live web sources
-  and cite them in answers. Offline chat works without it.
-- **Image generation** — offline Stable Diffusion support via a native engine
-  (`libpico_sd.so`); choose a `.gguf` or `.safetensors` image model file.
-  An online image option is also present.
-- **Background model downloads** — downloads run in a foreground service with
-  progress notifications, so they continue while you use other apps.
-- **Tuning controls** — temperature, context length, threads, mmap, chat
-  template, themes and haptics.
+- **Offline chat with local GGUF models** — built-in model picker with presets across the Llama 3.2, Qwen 2.5 / Qwen3, Gemma-3, Dolphin 3.0, Hermes 3 and Josiefied families, in sizes from ~0.5B to 3B parameters, including abliterated/uncensored variants. Pick a model that fits your phone's RAM.
+- **Voice** — offline speech-to-text (Whisper) and text-to-speech, so you can talk to Pico without a connection.
+- **Persistent memory** — Pico remembers facts across conversations.
+- **Web research (optional, online)** — search, fetch and extract pages when a connection is available, then reason over the results locally.
+- **Offline image generation** — on-device Stable Diffusion support (add a model from Settings).
+- **Model manager** — download, import, switch and delete GGUF models from within the app.
+- **Background inference** — generation keeps running via a foreground service when you leave the app.
 
-## Install notes
+## Getting started
 
-1. Download `Pico-v1.0.apk` and allow installation from your browser/files app
-   when Android asks.
-2. Models are **not bundled** in the APK — download one in-app on first run
-   (Wi-Fi recommended; models are hundreds of MB to a few GB).
-3. On low-RAM phones, start with a 0.5B–1B model. 3B models need roughly
-   6 GB+ RAM to run comfortably.
-4. If you previously installed a differently-signed build of Pico, Android
-   will refuse to install over it (signature mismatch). Uninstall the old
-   build first — note this deletes its local data and downloaded models.
+1. Download and install `Pico-v1.0.apk` (see Download above).
+2. On first launch, download a model from the model picker (internet needed once), or import your own `.gguf` file.
+3. Chat offline. Larger models need more RAM and storage — start small (1B–3B, Q4) on most phones.
 
-## Test-build warning
+## Requirements
 
-This is a **test/debug build**, not a Play Store release:
+- Android 7.0 (API 24) or newer; a 64-bit device is strongly recommended.
+- Enough free storage for the APK plus at least one model (models range from a few hundred MB to several GB).
+- Enough RAM for the model you choose.
 
-- The manifest has `debuggable=true` and `allowBackup=true`.
-- It is signed with a self-signed certificate (`CN=Pico`), so Android will
-  show the usual sideloading warnings.
-- It has not been runtime-tested on a physical device in this packaging pass;
-  static verification only (signature, alignment, manifest, package identity).
+## Privacy
 
-Install it only if you are comfortable sideloading test builds.
+Chat, memory and inference run on your device. Network access is used only for features you trigger, such as downloading models or web research.
 
-## Permissions
+## Status
 
-| Permission | Why |
-| --- | --- |
-| `INTERNET` | Model downloads, optional web research, online image option |
-| `ACCESS_NETWORK_STATE` | Detect connectivity / Wi-Fi warnings |
-| `RECORD_AUDIO` | Voice input |
-| `POST_NOTIFICATIONS` | Download progress notifications |
-| `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_DATA_SYNC` | Background model downloads |
-| `WAKE_LOCK` | Keep downloads/inference running |
-| `VIBRATE` | Haptics |
-
-## License
-
-All rights reserved. The bundled model presets are third-party models with
-their own licenses — check each model's license before commercial use.
-
-
-## Download Pico v1.0
-
-Download all 4 parts from this repository (Pico-v1.0.apk.part00 to part03), then join them into one file:
-
-Windows: copy /b Pico-v1.0.apk.part00+Pico-v1.0.apk.part01+Pico-v1.0.apk.part02+Pico-v1.0.apk.part03 Pico-v1.0.apk
-
-Mac/Linux: cat Pico-v1.0.apk.part00 Pico-v1.0.apk.part01 Pico-v1.0.apk.part02 Pico-v1.0.apk.part03 > Pico-v1.0.apk
-
-SHA-256 of joined Pico-v1.0.apk: d4426a5429b04f21be8e15a625e0f027a542201971810a35580aa693307b28eb
+Test build (v1.0). Expect rough edges; please report issues with your device model, Android version and the model you used.
